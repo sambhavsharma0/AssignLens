@@ -1,0 +1,3 @@
+Computers can imitate some abilities that people use to solve problems. One approach teaches software to discover regularities in collected examples. An inbox classifier, for instance, studies previously labelled junk messages before predicting whether new mail belongs in that category.
+
+Similar techniques can assist physicians with scans and offer learners exercises. Unrepresentative examples may cause inaccurate or unfair predictions. Engineers must evaluate performance and keep private records secure. A person should supervise consequential automated choices.

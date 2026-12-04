@@ -1,0 +1,3 @@
+Artificial intelligence helps computers perform tasks that normally require human intelligence. Machine learning is a branch of artificial intelligence that uses examples to learn patterns from data. For example, a spam filter learns to recognize suspicious emails by studying messages that people have marked as spam.
+
+In agriculture, cameras can monitor plants for signs of disease. A farmer can use these predictions to decide where to inspect crops. Poor lighting may reduce accuracy, so the farmer must verify the warnings before taking action. Responsible technology requires clear limits and reliable testing.

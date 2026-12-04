@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssignLens</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="brand">
+            <div class="logo">AL</div>
+            AssignLens
+        </div>
+
+        <span>Analysis Workspace</span>
+    </nav>
+
+    <main>
+
+        <header>
+            <h1>Submission Analysis</h1>
+            <p>Compare assignments. Identify similarities.</p>
+        </header>
+
+        <section class="card">
+
+            <h2>Upload Assignments</h2>
+            <p>Select multiple TXT files to begin the analysis.</p>
+
+            <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+                <div class="upload-area">
+
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 16V4"/>
+                        <path d="M7 9l5-5 5 5"/>
+                        <path d="M4 16v4h16v-4"/>
+                    </svg>
+
+                    <h3>Choose assignment files</h3>
+                    <p>Multiple TXT files supported</p>
+
+                    <input type="file" name="assignments" multiple accept=".txt" required>
+
+                </div>
+
+                <div class="upload-bottom">
+
+                    <span>Minimum 10 words per assignment</span>
+
+                    <button type="submit">Analyze Assignments</button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        {% if results is none %}
+
+        <section class="how-it-works">
+
+            <h2>How It Works</h2>
+
+            <div class="features">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                            <rect x="3" y="3" width="14" height="16" rx="2"/>
+                            <path d="M7 7h6M7 11h6M7 15h4"/>
+                            <path d="M17 7h4v14H7"/>
+                        </svg>
+                    </div>
+
+                    <h3>Word Similarity</h3>
+
+                    <p>Compare shared vocabulary between assignments using Jaccard similarity.</p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                            <path d="M4 5h16M4 10h12M4 15h16M4 20h10"/>
+                        </svg>
+                    </div>
+
+                    <h3>Phrase Similarity</h3>
+
+                    <p>Identify matching sequences of words using the N-gram technique.</p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 16L16 4l4 4L8 20H4z"/>
+                            <path d="M12 8l4 4M3 22h18"/>
+                        </svg>
+                    </div>
+
+                    <h3>Passage Detection</h3>
+
+                    <p>Locate and highlight matching passages for easier manual review.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        {% if results is not none %}
+
+        <h2>Analysis Summary</h2>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <p>Total Assignments</p>
+        <h3>{{ total }}</h3>
+    </div>
+
+    <div class="stat-card">
+        <p>Valid Assignments</p>
+        <h3>{{ valid }}</h3>
+    </div>
+
+    <div class="stat-card excluded">
+        <p>Excluded Assignments</p>
+        <h3>{{ total - valid }}</h3>
+    </div>
+
+    <div class="stat-card">
+        <p>Total Comparisons</p>
+        <h3>{{ results|length }}</h3>
+    </div>
+
+</div>
+{% if results %}
+
+<section class="card">
+
+    <h2>Similarity Distribution</h2>
+
+    <p>Overview of {{ results|length }} assignment comparisons based on phrase similarity.</p>
+
+    <div class="distribution-bar">
+
+        <div class="bar-high" style="width: {{ high / (results|length) * 100 }}%"></div>
+
+        <div class="bar-medium" style="width: {{ medium / (results|length) * 100 }}%"></div>
+
+        <div class="bar-low" style="width: {{ low / (results|length) * 100 }}%"></div>
+
+    </div>
+
+    <div class="distribution-stats">
+
+        <div>
+            <p class="high">High Similarity</p>
+            <h3>{{ high }}</h3>
+            <span>{{ (high / (results|length) * 100)|round(1) }}%</span>
+        </div>
+
+        <div>
+            <p class="medium">Moderate Similarity</p>
+            <h3>{{ medium }}</h3>
+            <span>{{ (medium / (results|length) * 100)|round(1) }}%</span>
+        </div>
+
+        <div>
+            <p class="low">Low Similarity</p>
+            <h3>{{ low }}</h3>
+            <span>{{ (low / (results|length) * 100)|round(1) }}%</span>
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+        {% if errors %}
+
+        <section class="card issues">
+
+            <h2>Submission Issues</h2>
+
+            {% for error in errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+
+        </section>
+
+        {% endif %}
+
+        <section class="card">
+
+            <div class="section-heading">
+                <h2>Similarity Rankings</h2>
+                <span>{{ results|length }} comparisons</span>
+            </div>
+
+            {% if results %}
+
+            <div class="legend">
+                <span class="high">High: 80% and above</span>
+                <span class="medium">Moderate: 50% to below 80%</span>
+                <span class="low">Low: Below 50%</span>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Assignment 1</th>
+                            <th>Assignment 2</th>
+                            <th>Word Similarity</th>
+                            <th>Phrase Similarity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for phrase_score, word_score, name1, name2 in results %}
+
+                        <tr>
+
+                            <td>{{ name1 }}</td>
+                            <td>{{ name2 }}</td>
+                            <td>{{ word_score|round(2) }}%</td>
+
+                            <td>
+
+                                {% if phrase_score >= 80 %}
+                                    {% set level = "high" %}
+                                {% elif phrase_score >= 50 %}
+                                    {% set level = "medium" %}
+                                {% else %}
+                                    {% set level = "low" %}
+                                {% endif %}
+
+                                <div class="score {{ level }}">
+
+                                    {{ phrase_score|round(2) }}%
+
+                                    <div class="progress">
+                                        <div class="progress-fill" style="width: {{ phrase_score }}%"></div>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p>At least two valid assignments are required.</p>
+
+            {% endif %}
+
+        </section>
+
+        <section class="card">
+
+            <h2>Matching Passages</h2>
+
+            <p>Matching sequences of at least five words from the five highest-ranked assignment pairs.</p>
+
+            {% for name1, name2, text1, text2 in matches %}
+
+            <details>
+
+                <summary>{{ name1 }} vs {{ name2 }}</summary>
+
+                <div class="comparison">
+
+                    <div class="passage">
+
+                        <h3>{{ name1 }}</h3>
+
+                        <p>
+                            {% for word, matched in text1 %}
+                                {% if matched %}
+                                    <mark>{{ word }}</mark>
+                                {% else %}
+                                    {{ word }}
+                                {% endif %}
+                            {% endfor %}
+                        </p>
+
+                    </div>
+
+                    <div class="passage">
+
+                        <h3>{{ name2 }}</h3>
+
+                        <p>
+                            {% for word, matched in text2 %}
+                                {% if matched %}
+                                    <mark>{{ word }}</mark>
+                                {% else %}
+                                    {{ word }}
+                                {% endif %}
+                            {% endfor %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </details>
+
+            {% else %}
+
+                <p>No assignment pairs available for comparison.</p>
+
+            {% endfor %}
+
+        </section>
+
+        <footer>
+            Similarity does not prove plagiarism. Manual review is required.
+        </footer>
+
+        {% endif %}
+
+    </main>
+
+    <div class="site-footer">
+        <span>AssignLens · Assignment Similarity Analysis</span>
+        <span>Binary Builders</span>
+    </div>
+
+</body>
+</html>

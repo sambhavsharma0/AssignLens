@@ -1,0 +1,38 @@
+ASSIGNMENT SIMILARITY DETECTOR — TEST GUIDE
+
+All 12 submissions are fictional and written for testing. No actual student data is included.
+Assignment prompt: Explain artificial intelligence, give examples, and discuss responsible use.
+student09 deliberately answers an unrelated topic. student10 and student11 test invalid or insufficient input.
+
+SETUP
+Extract this ZIP into your project folder. Keep this guide outside the assignments folder.
+Read only .txt files inside assignments/.
+
+EXPECTED RESULTS AGAINST student01
+Reference method: lowercase; extract ASCII letters and digits as words; use unique-word Jaccard similarity.
+Example minimum length: 10 words. Exclude submissions below this length before comparison.
+Scores below are calculated with this method. Other algorithms may return different scores.
+
+File | Test case | Reference score
+student02.txt | Exact duplicate | 100.00%
+student03.txt | Minor word edits | 87.95%
+student04.txt | Capitalization, spaces and punctuation changes | 100.00%
+student05.txt | Paragraphs in reverse order | 100.00%
+student06.txt | One complete paragraph copied, new second paragraph | 36.61%
+student07.txt | Independent answer to the same prompt | 13.33%
+student08.txt | Paraphrase of student01 with different words | 9.70%
+student09.txt | Unrelated topic (water cycle) | 3.88%
+student10.txt | Empty file | Insufficient content
+student11.txt | Only three words | Insufficient content
+student12.txt | One copied sentence with independent text | 14.05%
+
+CHECKS
+12 input files. 66 possible unique pairs before validation.
+10 valid submissions and 45 unique comparisons after excluding the two insufficient files.
+Identical, formatting-only and reordered submissions score 100% with word-set Jaccard.
+Reordered text is not identical in sequence. Compare matching passages separately.
+A paraphrase may receive a low word-overlap score despite similar meaning.
+Shared terminology, standard definitions or one copied sentence are not proof of plagiarism.
+Inspect matching passages and retain the original text for human review.
+
+Keep this guide separate from the assignments to avoid counting it as a student file.

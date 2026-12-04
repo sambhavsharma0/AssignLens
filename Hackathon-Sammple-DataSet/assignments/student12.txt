@@ -1,0 +1,7 @@
+Introduction to Artificial Intelligence
+
+Artificial intelligence helps computers perform tasks that normally require human intelligence.
+
+A warehouse robot can use sensors to locate packages. The software plans a route around obstacles and updates its path when workers move nearby. Engineers measure collision rates and delivery times before deploying a robot. A manual stop button provides a way to stop the machine when unexpected problems occur.
+
+Conclusion: AI can be useful when people design and operate it responsibly.

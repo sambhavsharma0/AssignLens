@@ -1,0 +1,3 @@
+Artificial intelligence helps computers complete tasks that normally require human intelligence. Machine learning is a branch of artificial intelligence that uses examples to learn patterns from data. For example, a spam filter learns to recognize unwanted emails by studying messages that people have marked as spam.
+
+Artificial intelligence can also help doctors analyze medical images and help students practice challenging subjects. However, these systems can make mistakes when their training data is incomplete or biased. Developers should test their systems regularly and protect personal information. Humans should review critical decisions instead of relying entirely on automated results.

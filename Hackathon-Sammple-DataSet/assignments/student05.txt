@@ -1,0 +1,3 @@
+Artificial intelligence can also help doctors analyze medical images and help students practice difficult subjects. However, these systems can make mistakes when their training data is incomplete or biased. Developers should test their systems carefully and protect personal information. Humans should review important decisions instead of relying entirely on automated results.
+
+Artificial intelligence helps computers perform tasks that normally require human intelligence. Machine learning is a branch of artificial intelligence that uses examples to learn patterns from data. For example, a spam filter learns to recognize suspicious emails by studying messages that people have marked as spam.
