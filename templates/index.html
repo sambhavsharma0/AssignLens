@@ -282,10 +282,9 @@
 
         <section class="card">
 
-            <h2>Matching Passages</h2>
+           <h2>Matching Passages ({{ matches|length }})</h2>
 
-           <p>Assignment pairs containing detected matching sequences of at least five consecutive words.</p>
-
+            <p>Highlighted matching passages from assignment pairs with 80% or higher phrase similarity.</p>
             {% for name1, name2, text1, text2 in matches %}
 
             <details>
