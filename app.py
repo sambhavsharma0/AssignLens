@@ -57,17 +57,18 @@ def analyze():
 
         else:
             low += 1
-
     matches = []
 
-    for phrase_score, word_score, name1, name2 in results[:5]:
+    for phrase_score, word_score, name1, name2 in results:
 
         text1, text2 = highlight_matches(
             assignments[name1], assignments[name2]
         )
 
-        matches.append((name1, name2, text1, text2))
-
+        for word, matched in text1:
+            if matched:
+                matches.append((name1, name2, text1, text2))
+                break
     return render_template(
     "index.html",
     results=results,
